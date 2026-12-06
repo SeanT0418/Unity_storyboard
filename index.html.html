@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity Storyboard — Dialogue Editor</title>
+<style>
+:root{--bg:#101522;--panel:#192235;--panel2:#202c43;--line:#34435f;--text:#f3f6ff;--muted:#aab6cc;--blue:#637cf6;--blue2:#465de0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #29364d;background:#141c2c;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}.logo{width:36px;height:36px;font-size:13px;letter-spacing:-.4px;white-space:nowrap;border-radius:11px;background:linear-gradient(135deg,#788cff,#4b5bd8);display:grid;place-items:center}
+.nav{display:flex;gap:24px}.nav a{color:var(--muted);text-decoration:none;font-size:14px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white}.secondary{background:#25324b;color:#e9efff;border:1px solid #465575}
+main{max-width:1320px;margin:auto;padding:34px 28px 65px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px}
+.eyebrow{color:#9aaaff;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.5px}h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0}
+.sub{color:var(--muted);max-width:700px}.actions{display:flex;gap:10px;flex-wrap:wrap}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 35px #0002}
+.head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.head h2{font-size:16px;margin:0}.head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.body{padding:18px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.label{font-size:12px;color:var(--muted)}
+select,input,textarea{background:#111a2a;color:var(--text);border:1px solid #3b4a67;border-radius:8px;padding:9px 11px;outline:none}select{min-width:145px}
+.style{width:36px;height:36px;border:1px solid #3b4a67;background:#111a2a;color:#e7edff;border-radius:8px}.style.active{background:#34467a;border-color:#8294ff}
+.spacer{flex:1}.list{display:flex;flex-direction:column;gap:13px;min-height:20px}.list>.dialogue{display:block!important;visibility:visible!important;opacity:1!important;min-height:130px}.dialogue{background:var(--panel2);border:1px solid #3a4965;border-radius:12px;padding:14px}
+.dialogue-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.num{width:27px;height:27px;border-radius:8px;background:#344578;display:grid;place-items:center;font-size:12px;font-weight:800}
+.character{flex:1;min-width:140px}.character input{width:100%;font-weight:700}.count{font-size:11px;color:var(--muted);white-space:nowrap}
+.dialogue textarea,.dialogue [contenteditable="true"]{width:100%;min-height:78px;max-height:260px;overflow:auto;resize:vertical;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.dialogue [contenteditable="true"]{background:#111a2a;color:var(--text);border:1px solid #3b4a67;border-radius:8px;padding:9px 11px;outline:none}.dialogue [contenteditable="true"]:focus{border-color:#8294ff;box-shadow:0 0 0 3px #637cf622}.dialogue [contenteditable="true"]:empty:before{content:"Enter dialogue...";color:#74819b}.card-actions{display:flex;gap:6px}.icon{border:1px solid #465575;background:#172238;color:#cbd5eb;border-radius:7px;width:30px;height:30px}
+.choices{margin-top:13px;padding-top:12px;border-top:1px solid #3b4962}.choices-title{font-size:12px;color:#b8c5df;font-weight:700;margin-bottom:8px}
+.choice-row{display:flex;gap:8px;margin:7px 0}.choice-row input,.choice-row [contenteditable="true"]{flex:1;min-width:0}.choice-row [contenteditable="true"]{background:#111a2a;color:var(--text);border:1px solid #3b4a67;border-radius:8px;padding:9px 11px;outline:none;min-height:38px;white-space:pre-wrap;overflow-wrap:anywhere}.choice-row [contenteditable="true"]:focus{border-color:#8294ff;box-shadow:0 0 0 3px #637cf622}.add-choice{font-size:12px;color:#aebcff;background:none;border:0;padding:5px 0}
+.side{padding:17px 18px;border-bottom:1px solid var(--line)}.side:last-child{border:0}.side h3{font-size:14px;margin:0 0 12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%}
+.hint{font-size:11px;color:#91a0bb;margin:5px 0 0}.toggle{display:flex;justify-content:space-between;padding:7px 0;font-size:13px}
+.switch{accent-color:var(--blue)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#111a2a;border:1px solid #34435f;border-radius:9px;padding:10px}.stat strong{display:block;font-size:20px}.stat span{color:var(--muted);font-size:11px}
+.notice{background:#172a35;border:1px solid #315b5c;color:#b9eadc;border-radius:10px;padding:11px 12px;font-size:12px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.feature{padding:17px;background:#fff;color:#182033;border-color:#e7eaf2;min-height:145px}.feature p{color:#657087;font-size:12px;margin-bottom:0}.feature-icon{display:block;width:23px;height:23px;margin:0 0 10px;color:#7882d8;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer{max-width:none;margin:0;padding:14px 28px;background:#141c2c;border-top:1px solid #29364d;color:#aab6cc;font-size:12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}footer span:last-child{text-align:right}.footer-down{width:38px;height:38px;border-radius:50%;border:1px solid #465575;background:#080d17;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:21px;line-height:1}
+.toast{position:fixed;bottom:22px;right:22px;background:#263a51;border:1px solid #5d789b;padding:12px 16px;border-radius:10px;opacity:0;transition:.2s}.toast.show{opacity:1}
+html{scroll-behavior:smooth}#editor,#features,#workflow{scroll-margin-top:90px}
+.icon:hover:not(:disabled){background:#25324b}.icon:disabled{opacity:.35;cursor:not-allowed}.style:hover{border-color:#8294ff}
+.choice-row [contenteditable="true"]:empty:before{content:"Player choice...";color:#74819b}
+.empty{color:var(--muted);text-align:center;padding:26px;border:1px dashed #3b4a67;border-radius:12px}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:#050810d9}.modal.open{display:flex}
+.modal-card{width:min(1060px,100%);height:min(800px,calc(100vh - 48px));display:grid;grid-template-columns:230px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #000a}
+.modal-toc{border-right:1px solid var(--line);background:#141c2c;padding:16px 10px;overflow:auto}.modal-toc button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:8px 10px;border-radius:8px;font-size:13px}.modal-toc button:hover{color:#fff}.modal-toc button.on{background:#25324b;color:#fff;font-weight:700}
+.modal-main{display:flex;flex-direction:column;min-height:0;min-width:0}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}.modal-head h2{margin:2px 0 0;font-size:20px}
+.modal-body{flex:1;overflow:auto;padding:6px 28px 40px;scroll-behavior:smooth}
+.doc section{padding-top:22px;border-bottom:1px solid #2b3a55;padding-bottom:22px}.doc section:last-child{border:0}.doc h3{margin:0 0 10px;font-size:18px}.doc p,.doc li{color:#d3dcef;font-size:14px}.doc ul,.doc ol{padding-left:22px;margin:8px 0}.doc li{margin:5px 0}
+.doc code{background:#111a2a;border:1px solid #34435f;border-radius:5px;padding:1px 6px;font:12.5px Consolas,Menlo,monospace;color:#c9d4ff}.doc pre{background:#0d1422;border:1px solid #34435f;border-radius:10px;padding:14px;overflow:auto;margin:12px 0}.doc pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.55}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}.doc th,.doc td{border:1px solid #34435f;padding:8px 10px;text-align:left;vertical-align:top;color:#d3dcef}.doc th{background:#202c43}
+.callout{border-radius:10px;padding:12px 14px;font-size:13px;margin-top:12px}.callout.warn{background:#33291a;border:1px solid #7a5f25;color:#f6dfaa}
+@media(max-width:760px){.modal{padding:0}.modal-card{height:100vh;border-radius:0;grid-template-columns:1fr}.modal-toc{display:none}.modal-body{padding:6px 18px 40px}}
+.avatar-wrap{position:relative;flex:none}.avatar{width:44px;height:44px;padding:0;border-radius:10px;border:1px dashed #5a6b8c;background:#111a2a;color:#8fa0c0;display:grid;place-items:center;overflow:hidden}.avatar:hover,.avatar.drag{border-color:#8294ff;background:#25324b}.avatar.has{border-style:solid;border-color:#5a6b8c}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.avatar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.avatar-x{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:1px solid #465575;background:#172238;color:#fff;font-size:12px;line-height:1;padding:0;display:grid;place-items:center}.avatar-x:hover{background:#7a2e3a}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.topbar{padding:0 14px}.nav{display:none}main{padding:24px 14px}.hero .actions{width:100%}.hero .btn{flex:1}.features{grid-template-columns:1fr 1fr}footer{padding:0 14px 24px;flex-direction:column}.dialogue-top{flex-wrap:wrap}.character{flex-basis:100%;order:2}}
+
+</style></head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">U/S</div> UNITY STORYBOARD</div>
+<nav class="nav"><a href="#editor">Editor</a><a href="#features">Features</a><a href="#workflow" data-open-guide>How it works</a></nav>
+<a class="btn primary" href="https://github.com/" target="_blank" rel="noopener">↗ GitHub Plugin</a></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Unity dialogue & storyboarding tool</div><h1>Build your story, one dialogue at a time.</h1><p class="sub">Create character dialogue, manage text styling, and organize your story before exporting it for your Unity project.</p></div>
+<div class="actions"><a class="btn primary" href="#editor">Open Dialogue Editor ↓</a><a class="btn secondary" href="#features">Explore Features</a></div></section>
+<section class="workspace" id="editor">
+<div class="panel"><div class="head"><div><h2>Dialogue Editor</h2><p id="scenarioLabel">Scenario: Opening Scene</p></div><button class="btn primary" id="add">＋ Add textbox</button></div>
+<div class="body"><div class="toolbar"><span class="label">Font</span><select id="font" aria-label="Font"></select>
+<button class="style" data-style="bold"><b>B</b></button><button class="style" data-style="italic"><i>I</i></button><button class="style" data-style="underline"><u>U</u></button><span class="spacer"></span><button class="btn secondary" id="export">Export JSON ↓</button></div>
+<div class="list" id="list"></div><div class="notice" style="margin-top:16px">Highlight text in dialogue or player-choice boxes, then use B, I, or U to apply formatting.</div></div></div>
+<aside class="panel">
+<div class="side"><h3>Scenario settings</h3><div class="field"><label>Scenario name</label><input id="scenario" value="Opening Scene"></div><div class="field"><label>Character limit per textbox</label><input id="limit" type="number" min="20" max="2000" value="250"></div><p class="hint">The editor counts characters as you type and applies the selected limit.</p></div>
+<div class="side"><h3>Text style controls</h3><div class="toggle">Bold <input class="switch" type="checkbox" id="bold"></div><div class="toggle">Italic <input class="switch" type="checkbox" id="italic"></div><div class="toggle">Underline <input class="switch" type="checkbox" id="underline"></div><p class="hint">Highlight text in a dialogue or player-choice box, then use the toolbar to apply formatting.</p></div>
+<div class="side"><h3>Scenario overview</h3><div class="stats"><div class="stat"><strong id="boxCount">2</strong><span>Textboxes</span></div><div class="stat"><strong id="wordCount">13</strong><span>Words</span></div></div></div>
+<div class="side" id="download"><h3>Ready for Unity?</h3><p class="hint">Export dialogue as JSON, then use the plugin in your Unity project.</p><a class="btn primary" style="width:100%;margin-top:10px" href="https://github.com/" target="_blank" rel="noopener">View GitHub Repository ↗</a><p class="hint">Replace the GitHub address in this HTML with your repository URL.</p></div>
+</aside></section>
+<section id="features" style="margin-top:28px"><div class="eyebrow">Based on your UI requirements</div><h2>Editor features</h2><div class="features">
+<div class="panel feature"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><b>Dialogue Editing</b><p>Each dialogue entry groups character name, text, and controls.</p></div>
+<div class="panel feature"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg><b>Branching Choices</b><p>Add player choices under any line to branch the conversation.</p></div>
+<div class="panel feature"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h15.5A2.5 2.5 0 0 1 21 11.5"/></svg><b>Scenario Management</b><p>Add, remove, and reorder dialogue entries.</p></div>
+<div class="panel feature"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg><b>Unity Integration</b><p>Export the current scenario for your Unity workflow.</p></div></div></section>
+<section id="workflow" class="panel" style="margin-top:28px;padding:19px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">How it works</h2><button type="button" class="btn secondary" data-open-guide>Read the full guide →</button></div><div class="features" style="margin-top:14px"><div><b>01 · Create</b><p class="hint">Start a scenario.</p></div><div><b>02 · Write</b><p class="hint">Add characters and dialogue.</p></div><div><b>03 · Organize</b><p class="hint">Style and order textboxes.</p></div><div><b>04 · Export</b><p class="hint">Download your JSON file.</p></div></div></section>
+</main>
+
+
+<footer><span>UNITY STORYBOARD · Unity Plugin</span><a class="footer-down" href="#editor" aria-label="Back to dialogue editor" title="Back to dialogue editor">↓</a><span>GitHub · Documentation · Support</span></footer><div class="toast" id="toast"></div><input type="file" id="imgPicker" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<div class="modal" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-hidden="true">
+<div class="modal-card">
+<nav class="modal-toc" aria-label="Guide sections">
+<div class="eyebrow" style="margin:4px 10px 10px">Guide</div>
+<button type="button" data-goto="g-overview">Overview</button>
+<button type="button" data-goto="g-start">Quick start</button>
+<button type="button" data-goto="g-dialogue">Dialogue textboxes</button>
+<button type="button" data-goto="g-image">Character images</button>
+<button type="button" data-goto="g-choices">Player choices</button>
+<button type="button" data-goto="g-format">Text formatting</button>
+<button type="button" data-goto="g-limit">Character limit</button>
+<button type="button" data-goto="g-scenario">Scenario settings</button>
+<button type="button" data-goto="g-export">Exporting JSON</button>
+<button type="button" data-goto="g-unity">Using it in Unity</button>
+<button type="button" data-goto="g-arch">Under the hood</button>
+<button type="button" data-goto="g-tips">Tips &amp; shortcuts</button>
+<button type="button" data-goto="g-faq">Troubleshooting</button>
+</nav>
+<div class="modal-main">
+<div class="modal-head"><div><div class="eyebrow">How it works</div><h2 id="guideTitle">Unity Storyboard, explained in detail</h2></div><button type="button" class="icon modal-close" aria-label="Close guide" style="width:36px;height:36px;font-size:18px">×</button></div>
+<div class="modal-body doc" id="guideBody">
+
+<section id="g-overview"><h3>Overview</h3>
+<p>Unity Storyboard is a browser-based editor for writing character dialogue and branching player choices. You write and organise a scene here, then export it as a JSON file that your Unity project can read. Everything runs in your browser: there is no account, no server and nothing to install.</p>
+<p>The page has two main parts. The <b>Dialogue Editor</b> on the left is where you write. The <b>sidebar</b> on the right holds scenario settings, text-style switches, live statistics and the Unity export info.</p>
+<div class="callout warn"><b>Important: nothing is saved automatically.</b> Your work lives only in the open page. Refreshing or closing the tab clears it, so click <b>Export JSON</b> before you leave.</div>
+</section>
+
+<section id="g-start"><h3>Quick start</h3>
+<ol>
+<li><b>Name your scenario</b> in the sidebar under <i>Scenario settings</i>. The heading above the editor updates as you type.</li>
+<li><b>Add textboxes</b> with <i>＋ Add textbox</i>. Each one is a single line of dialogue spoken by one character.</li>
+<li><b>Fill in the character name and the dialogue</b>, then optionally add player choices underneath.</li>
+<li><b>Style the text</b> by highlighting words and using B, I, U or the font dropdown.</li>
+<li><b>Reorder</b> with the ↑ and ↓ buttons until the scene flows the way you want.</li>
+<li><b>Export JSON</b> and drop the file into your Unity project.</li>
+</ol>
+</section>
+
+<section id="g-dialogue"><h3>Dialogue textboxes</h3>
+<p>Each textbox is a card with these parts, from left to right along the top:</p>
+<ul>
+<li><b>Number badge</b> shows the position in the scene (01, 02, 03…). It updates automatically when you reorder or delete.</li>
+<li><b>Portrait slot</b> is the small square left of the name. Click it to add a character image (see <i>Character images</i> below).</li>
+<li><b>Character name</b> is a plain text field. It is exported exactly as typed.</li>
+<li><b>Counter</b> shows how many characters you have used out of the current limit, for example <code>112 / 250 characters</code>.</li>
+<li><b>＋</b> inserts a new, empty textbox directly <b>below this one</b> (at that position in the scene). The big <i>＋ Add textbox</i> button adds one at the end.</li>
+<li><b>↑ / ↓</b> move the card up or down. The first card cannot move up and the last cannot move down.</li>
+<li><b>×</b> deletes the card and all its choices. There is no confirmation and no undo, so be careful.</li>
+</ul>
+<p>Below the top row is the dialogue text itself. It supports multiple lines (press Enter) and rich formatting. When you click <i>Add textbox</i>, the new card is scrolled into view and its text area is focused so you can start typing immediately.</p>
+<p>The <b>Words</b> and <b>Textboxes</b> numbers in the sidebar update as you type. The word count covers dialogue text only, not player choices.</p>
+</section>
+
+<section id="g-image"><h3>Character images</h3>
+<p>Every dialogue textbox has a small <b>portrait slot</b> next to the character name, so you can show who is speaking.</p>
+<ul>
+<li><b>Add:</b> click the portrait slot and choose an image, or drag an image file straight onto the slot. PNG, JPG, WebP and GIF files up to 8 MB are accepted.</li>
+<li><b>Change:</b> click the slot again and pick a different image.</li>
+<li><b>Remove:</b> click the small × in the corner of the portrait.</li>
+<li><b>Same character, many boxes:</b> when you add an image, any other textbox with the <i>same character name</i> that has no image yet gets it too, so you only upload each character once. Boxes that already have an image are never overwritten, and you can still change or remove any single box afterwards.</li>
+</ul>
+<p>To keep the page and the exported file light, images are <b>shrunk to fit within 256 × 256 pixels</b> when you add them (the shape is kept, and the slot shows a centred square crop). Animated GIFs become a still picture, and PNG, WebP and GIF files keep their transparency.</p>
+<p>Images are held in the page only and are lost on refresh, like the rest of your work. They are included when you export (see the export section).</p>
+</section>
+
+<section id="g-choices"><h3>Player choices</h3>
+<p>Under every dialogue card is a <i>Player choices</i> area. Choices are the options the player can pick in response to that line, which is how you build branching conversations.</p>
+<ul>
+<li>Click <b>＋ Add player choice</b> to add an empty choice. It is focused straight away so you can type.</li>
+<li>Click the <b>×</b> next to a choice to remove just that choice.</li>
+<li>Choices are <b>single-line</b>. Pressing Enter does nothing, and pasted line breaks are turned into spaces.</li>
+<li>Choices support the same bold, italic, underline and font styling as dialogue.</li>
+<li>Choices left <b>empty are skipped on export</b>, so a stray blank one will not reach Unity.</li>
+</ul>
+<p>Choices belong to the card they are under. Moving a card moves its choices with it.</p>
+</section>
+
+<section id="g-format"><h3>Text formatting</h3>
+<p>Formatting works on <b>highlighted text</b> inside a dialogue or choice box. There are four ways to apply it:</p>
+<ul>
+<li>The <b>B</b>, <b>I</b> and <b>U</b> buttons in the editor toolbar.</li>
+<li>The <b>Bold / Italic / Underline switches</b> in the sidebar. They do the same thing, and they also light up to show what formatting the text under your cursor currently has.</li>
+<li>The keyboard: <code>Ctrl/Cmd + B</code>, <code>I</code> and <code>U</code>.</li>
+<li>The <b>Font dropdown</b> (Arial, Georgia, Verdana, Trebuchet MS, Courier New), which applies the chosen font to the highlighted text only.</li>
+</ul>
+<p>With text <b>highlighted</b>, a style is applied to (or removed from) that text. With just a <b>cursor</b> and nothing highlighted, the style is switched on or off for the text you type next, like in a word processor. The switches and the font menu always show the state of the text at your cursor, and each textbox remembers its own style state.</p>
+<p>Pasting is always <b>plain text</b>. Formatting from websites or documents is stripped so it cannot break your scene.</p>
+<p>Formatting is exported as simple HTML-style tags (see the export section) in the <code>formattedText</code> fields, while the <code>text</code> fields stay completely plain.</p>
+</section>
+
+<section id="g-limit"><h3>Character limit</h3>
+<p>The <i>Character limit per textbox</i> setting (default <b>250</b>, allowed range <b>20 to 2000</b>) caps how long each box can be. This is useful when your Unity dialogue window only fits a certain amount of text.</p>
+<ul>
+<li>When you reach the limit, typing and pasting stop and a message appears. Long pastes are trimmed to fit.</li>
+<li>The limit applies to dialogue text and player choices. Every textbox stores its own copy of the limit, so each one is checked independently and the value is exported with it.</li>
+<li>If you <b>lower the limit</b> below the length of existing text, that text is cut to the new limit and <b>its formatting is cleared</b>. Raise it again and the cut text does not come back.</li>
+<li>Line breaks count as one character each.</li>
+</ul>
+</section>
+
+<section id="g-scenario"><h3>Scenario settings</h3>
+<p>A <b>scenario</b> is one scene or conversation, meaning everything currently in the editor. Its name is shown above the editor, saved inside the exported file, and used to name the downloaded file (for example, <i>Opening Scene</i> becomes <code>opening-scene-dialogue.json</code>).</p>
+<p>The editor holds one scenario at a time. To work on a second scene, export the first, then edit or delete the cards and rename the scenario.</p>
+<p>The <b>Scenario overview</b> box shows the live number of textboxes and words.</p>
+</section>
+
+<section id="g-export"><h3>Exporting JSON</h3>
+<p>Click <b>Export JSON ↓</b> in the editor toolbar. Your browser downloads a file immediately, with no upload to any server. The file looks like this:</p>
+<pre><code>{
+  "scenario": "Opening Scene",
+  "characterLimit": 250,
+  "images": ["data:image/png;base64,iVBORw0KGgo…"],
+  "dialogue": [
+    {
+      "order": 1,
+      "character": "Alex",
+      "characterImage": 0,
+      "charLimit": 250,
+      "text": "Welcome! Are you ready to begin?",
+      "formattedText": "Welcome! Are you &lt;b&gt;ready&lt;/b&gt; to begin?",
+      "choices": ["Yes, let's go.", "I have a question."],
+      "formattedChoices": ["Yes, let's go.", "I have a question."]
+    }
+  ]
+}</code></pre>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>scenario</code></td><td>The scenario name.</td></tr>
+<tr><td><code>characterLimit</code></td><td>The limit that was active when you exported.</td></tr>
+<tr><td><code>images</code></td><td>A list of the distinct character images, each stored once as a <code>data:</code> URL (base64). Empty if no images were added.</td></tr>
+<tr><td><code>order</code></td><td>Position in the scene, starting at 1.</td></tr>
+<tr><td><code>character</code></td><td>The speaker's name.</td></tr>
+<tr><td><code>characterImage</code></td><td>The position of this speaker's picture in the <code>images</code> list (starting at 0), or <code>-1</code> if the textbox has no image.</td></tr>
+<tr><td><code>charLimit</code></td><td>The character limit stored on that textbox.</td></tr>
+<tr><td><code>text</code> / <code>choices</code></td><td>Plain text with no formatting.</td></tr>
+<tr><td><code>formattedText</code> / <code>formattedChoices</code></td><td>The same text with formatting tags: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;u&gt;</code> and <code>&lt;font face="…"&gt;</code>. The characters &amp; &lt; &gt; in your writing are escaped.</td></tr>
+</table>
+</section>
+
+<section id="g-unity"><h3>Using it in Unity</h3>
+<p>The JSON is standard, so any Unity JSON loader can read it. Place the file in your project (for example in <code>Assets/Resources</code> or as a <code>TextAsset</code>) and parse it. Below is a generic example using Unity's built-in <code>JsonUtility</code>. It is not the plugin's own API, so follow the plugin's documentation for its exact setup.</p>
+<pre><code>[System.Serializable] public class Line {
+  public int order, characterImage; public string character;
+  public string text, formattedText;
+  public string[] choices, formattedChoices;
+}
+[System.Serializable] public class Scenario {
+  public string scenario; public int characterLimit;
+  public string[] images; public Line[] dialogue;
+}
+
+// var s = JsonUtility.FromJson&lt;Scenario&gt;(myTextAsset.text);
+
+// Character image for a line (skip when characterImage is -1):
+// string uri = s.images[line.characterImage];
+// byte[] png = System.Convert.FromBase64String(uri.Substring(uri.IndexOf(',') + 1));
+// var tex = new Texture2D(2, 2); tex.LoadImage(png);</code></pre>
+<ul>
+<li>Use <code>text</code> if you want plain, unstyled output.</li>
+<li>Use <code>formattedText</code> if your UI supports rich text. <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code> and <code>&lt;u&gt;</code> are widely understood by Unity text components, but check how yours handles <code>&lt;font face&gt;</code>, which you may need to convert or strip.</li>
+<li>The <b>View GitHub Repository</b> button in the sidebar currently points to a placeholder address. Replace it with your own repository URL in the HTML.</li>
+</ul>
+</section>
+
+<section id="g-arch"><h3>Under the hood: data structures</h3>
+<p>The editor is built around a small set of data structures, each chosen for the operations it does most. This table shows what each part of the page is made of and why.</p>
+<table>
+<tr><th>Component / Data</th><th>Dominant operations</th><th>Selected data structure</th><th>Architecture rationale &amp; trade-offs</th></tr>
+<tr><td>Single textbox container</td><td>Lookup, Modify</td><td>Object / struct</td><td>Groups each dialogue box's properties (text buffer, character limit, style state) into one clean, reusable unit.</td></tr>
+<tr><td>Text inside a textbox</td><td>Insert, Traverse, Lookup (<code>.length</code>)</td><td>Mutable string / character buffer (char[])</td><td>Contiguous memory makes word-wrap, traverse and character-limit lookup (O(1)) fast. Because the character limit keeps strings short, avoiding a linked list saves pointer overhead and keeps CPU cache performance high.</td></tr>
+<tr><td>Collection of textboxes</td><td>Insert (at index), Delete (at index), Traverse (on export)</td><td>Dynamic array (list)</td><td>Preserves strict dialogue order for the export traverse and allows direct index access when clicking Add / Insert / Remove. Shifting cost is negligible at typical scenario sizes.</td></tr>
+<tr><td>Available fonts menu</td><td>Traverse (display dropdown), Lookup (selected font)</td><td>Static array</td><td>The font list is fixed at startup and never grows or shrinks, so a fixed-size array avoids dynamic resizing overhead while giving fast sequential traversal.</td></tr>
+<tr><td>Text style toggles</td><td>Lookup (on/off state), Modify (toggle style)</td><td>Boolean struct</td><td>Constant-time O(1) lookup and modify for fixed formatting flags (bold, italic, underline) without hash-map overhead. A dictionary would allow new attributes later (for example strikethrough or text colour), but a boolean struct uses less memory and avoids key-hash computations.</td></tr>
+</table>
+<p>In this page: each textbox is a <code>Textbox</code> object that owns a <code>TextBuffer</code> (an array of characters with insert, remove, length and traverse), its own <code>charLimit</code>, a <code>style</code> object of three booleans, and an optional <code>image</code> (the character portrait). All textboxes live in one array, and the font menu is built by traversing a frozen array of font names. JavaScript manages memory itself, so "contiguous" describes how the structures are meant to be used rather than something the page controls directly.</p>
+</section>
+
+<section id="g-tips"><h3>Tips &amp; shortcuts</h3>
+<ul>
+<li>Export early and often, since there is no autosave.</li>
+<li>Set the character limit <b>before</b> you write long text, so nothing gets trimmed later.</li>
+<li>Use the same spelling for a character everywhere so your Unity code can match names reliably.</li>
+<li>Keep choices short. They are single-line by design.</li>
+<li>Highlight text and click a style to change it, or click a style with just a cursor to set how your next typing looks.</li>
+<li>The page works on phones and tablets, but highlighting text is easier with a mouse or keyboard.</li>
+</ul>
+</section>
+
+<section id="g-faq"><h3>Troubleshooting</h3>
+<p><b>My text disappeared after refreshing.</b> The editor does not store anything between visits. Export your JSON before closing the page.</p>
+<p><b>B / I / U doesn't do anything.</b> Click inside a dialogue or choice box first, so the editor knows which one you mean.</p>
+<p><b>My text got shorter.</b> You probably lowered the character limit below the length of that text. Raise it and retype the missing part.</p>
+<p><b>I can't press Enter in a choice.</b> That is intentional. Choices are one line each.</p>
+<p><b>My image won't upload.</b> Use a PNG, JPG, WebP or GIF under 8 MB. Other formats (such as SVG or HEIC) are not supported.</p>
+<p><b>The export didn't download.</b> Check that your browser isn't blocking downloads from this page.</p>
+<p><b>Pasted text lost its style.</b> Pasting is plain text by design. Re-apply formatting after pasting.</p>
+</section>
+
+</div></div></div></div>
+<script>
+/* =====================================================================
+   DATA STRUCTURES
+   ===================================================================== */
+const FONTS=Object.freeze(["Arial","Georgia","Verdana","Trebuchet MS","Courier New"]);   // static (fixed-size) array
+const STYLES=Object.freeze(["bold","italic","underline"]);
+const newStyle=()=>({bold:false,italic:false,underline:false});                         // boolean struct: O(1) lookup/modify
+
+/* Mutable character buffer (char[]): insert, remove, O(1) length lookup, traverse. */
+class TextBuffer{
+  constructor(str=""){this.chars=String(str).split("")}
+  get length(){return this.chars.length}                       // lookup (.length)
+  insert(i,str){this.chars.splice(i,0,...String(str).split(""))}
+  remove(i,n){this.chars.splice(i,n)}
+  /* bring the buffer in line with new text by inserting/removing only the part that changed */
+  sync(str){
+    const a=this.chars,b=String(str),max=Math.min(a.length,b.length);
+    let s=0;while(s<max&&a[s]===b[s])s++;
+    let e=0;while(e<max-s&&a[a.length-1-e]===b[b.length-1-e])e++;
+    this.remove(s,a.length-s-e);
+    this.insert(s,b.slice(s,b.length-e));
+  }
+  words(){let n=0,inWord=false;for(const c of this.chars){const sp=/\s/.test(c);if(!sp&&!inWord)n++;inWord=!sp}return n}   // traverse
+  toString(){return this.chars.join("")}
+}
+
+/* One dialogue textbox = one object holding its text buffer, character limit and style state. */
+class Textbox{
+  constructor(id,character,text,charLimit){
+    this.id=id;this.character=character;
+    this.buffer=new TextBuffer(text);
+    this.charLimit=charLimit;
+    this.style=newStyle();this.font=FONTS[0];this.image=null;   // image = optional character portrait (data URL)
+    
+    this.html=undefined;this.choices=[];this.choiceHtml=[];
+  }
+  get text(){return this.buffer.toString()}
+  set text(v){this.buffer.sync(v)}
+}
+
+/* =====================================================================
+   STATE  (the collection of textboxes is a dynamic array)
+   ===================================================================== */
+let next=1,active=null,savedRange=null;
+const data=[];
+const list=document.getElementById("list"),fontSel=document.getElementById("font"),
+  toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2000)},
+  limit=()=>Math.max(20,Math.min(2000,Number(document.getElementById("limit").value)||250)),
+  byId=id=>data.find(x=>x.id===Number(id)),
+  boxOf=ed=>byId(ed.dataset.id),
+  plainOf=el=>el.innerText.replace(/\n$/,""),
+  lenOf=ed=>ed.dataset.f==="text"?boxOf(ed).buffer.length:plainOf(ed).length,
+  editorOf=n=>{const el=n&&(n.nodeType===1?n:n.parentElement);const ed=el&&el.closest?el.closest('[contenteditable="true"]'):null;return ed&&list.contains(ed)?ed:null},
+  esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])),
+  safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),
+  countText=d=>d.buffer.length+" / "+d.charLimit+" characters";
+
+function makeBox(character="New Character",text="",choices=[]){
+  const b=new Textbox(next++,character,text,limit());
+  b.choices=[...choices];b.choiceHtml=choices.map(()=>null);
+  return b;
+}
+FONTS.forEach(f=>fontSel.add(new Option(f,f)));                  // traverse the font array to build the menu
+data.push(makeBox("Alex","Welcome! Are you ready to begin?",["Yes, let's go.","I have a question."]));
+data.push(makeBox("Jordan","I have been waiting for this moment."));
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function render(){
+  active=null;savedRange=null;
+  list.replaceChildren();
+  if(!data.length)list.innerHTML='<div class="empty">No textboxes yet. Click “＋ Add textbox” to start your scenario.</div>';
+  data.forEach((d,i)=>{
+    const card=document.createElement("section");
+    card.className="dialogue";
+    card.innerHTML=
+      `<div class="dialogue-top">
+        <span class="num">${String(i+1).padStart(2,"0")}</span>
+        <div class="avatar-wrap"><button type="button" class="avatar ${d.image?"has":""}" data-a="image" data-id="${d.id}" title="${d.image?"Change character image":"Add character image"}" aria-label="Character image">${d.image?`<img src="${safe(d.image)}" alt="${safe(d.character)} portrait">`:AVATAR_ICON}</button>${d.image?`<button type="button" class="avatar-x" data-a="delimage" data-id="${d.id}" title="Remove image" aria-label="Remove character image">×</button>`:""}</div>
+        <div class="character"><input data-f="character" data-id="${d.id}" value="${safe(d.character)}" aria-label="Character name"></div>
+        <span class="count" id="count${d.id}">${countText(d)}</span>
+        <div class="card-actions">
+          <button type="button" class="icon" title="Insert textbox below" data-a="insert" data-id="${d.id}">＋</button>
+          <button type="button" class="icon" title="Move up" data-a="up" data-id="${d.id}" ${i===0?"disabled":""}>↑</button>
+          <button type="button" class="icon" title="Move down" data-a="down" data-id="${d.id}" ${i===data.length-1?"disabled":""}>↓</button>
+          <button type="button" class="icon" title="Delete textbox" data-a="delete" data-id="${d.id}">×</button>
+        </div>
+      </div>
+      <div class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-f="text" data-id="${d.id}" aria-label="Dialogue text">${d.html||esc(d.text)}</div>
+      <div class="choices">
+        <div class="choices-title">Player choices</div>
+        ${d.choices.map((c,j)=>`<div class="choice-row"><div contenteditable="true" role="textbox" aria-label="Player choice" data-choice="${j}" data-id="${d.id}">${(d.choiceHtml&&d.choiceHtml[j])||esc(c)}</div><button type="button" class="icon" title="Delete choice" data-a="delchoice" data-id="${d.id}" data-i="${j}">×</button></div>`).join("")}
+        <button type="button" class="add-choice" data-a="addchoice" data-id="${d.id}">＋ Add player choice</button>
+      </div>`;
+    list.appendChild(card);
+  });
+  stats();
+}
+function stats(){   // traverse the collection
+  document.getElementById("boxCount").textContent=data.length;
+  document.getElementById("wordCount").textContent=data.reduce((n,d)=>n+d.buffer.words(),0);
+}
+function commit(el){   // copy an editable element back into its Textbox object
+  const d=byId(el.dataset.id);if(!d)return;
+  if(el.dataset.f==="text"){
+    d.html=el.innerHTML;d.text=plainOf(el);
+    const c=document.getElementById("count"+d.id);if(c)c.textContent=countText(d);
+    stats();
+  }else if(el.dataset.choice!==undefined){
+    const j=Number(el.dataset.choice);
+    d.choices[j]=plainOf(el);
+    d.choiceHtml=d.choiceHtml||[];d.choiceHtml[j]=el.innerHTML;
+  }
+}
+function focusEditor(i){const ed=list.children[i]&&list.children[i].querySelector(".rich-editor");if(ed){ed.focus();ed.closest(".dialogue").scrollIntoView({behavior:"smooth",block:"center"})}}
+
+/* =====================================================================
+   ADD (append) / INSERT (at index) / DELETE (at index) / REORDER
+   ===================================================================== */
+document.getElementById("add").onclick=()=>{
+  data.push(makeBox());render();focusEditor(data.length-1);toast("Textbox added");
+};
+list.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const i=data.findIndex(x=>x.id===Number(b.dataset.id)),a=b.dataset.a;if(i<0)return;
+  if(a==="image"){pickFor=d0(i);imgPicker.click()}
+  else if(a==="delimage"){data[i].image=null;render();toast("Image removed")}
+  else if(a==="insert"){data.splice(i+1,0,makeBox());render();focusEditor(i+1);toast("Textbox inserted at position "+(i+2))}
+  else if(a==="delete"){data.splice(i,1);render();toast("Textbox deleted")}
+  else if(a==="up"&&i>0){[data[i-1],data[i]]=[data[i],data[i-1]];render()}
+  else if(a==="down"&&i<data.length-1){[data[i+1],data[i]]=[data[i],data[i+1]];render()}
+  else if(a==="addchoice"){
+    data[i].choices.push("");data[i].choiceHtml.push(null);
+    render();
+    const rows=list.children[i].querySelectorAll("[data-choice]");rows[rows.length-1].focus();
+  }
+  else if(a==="delchoice"){
+    const j=Number(b.dataset.i);data[i].choices.splice(j,1);data[i].choiceHtml.splice(j,1);
+    render();
+  }
+});
+
+/* =====================================================================
+   TYPING, CHARACTER LIMIT (per textbox), PASTE
+   ===================================================================== */
+list.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.f==="character"){const d=byId(el.dataset.id);if(d)d.character=el.value;return}
+  const ed=editorOf(el);if(!ed)return;
+  const box=boxOf(ed),plain=plainOf(ed);
+  if(plain===""&&ed.innerHTML!=="")ed.innerHTML="";            // lets the placeholder show again
+  else if(plain.length>box.charLimit){                          // safety net (IME, drag-drop, etc.)
+    ed.innerText=plain.slice(0,box.charLimit);
+    const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);
+    const s=getSelection();s.removeAllRanges();s.addRange(r);
+    toast("Character limit reached");
+  }
+  commit(ed);
+});
+list.addEventListener("beforeinput",e=>{
+  const ed=editorOf(e.target);if(!ed)return;
+  if(ed.dataset.choice!==undefined&&(e.inputType==="insertParagraph"||e.inputType==="insertLineBreak")){e.preventDefault();return}
+  if(!e.inputType.startsWith("insert")||e.inputType==="insertCompositionText"||e.inputType==="insertFromPaste")return;
+  const box=boxOf(ed),sel=getSelection(),selLen=sel.rangeCount&&ed.contains(sel.anchorNode)?sel.toString().length:0;
+  let ins=e.data;
+  if(ins==null&&e.dataTransfer)ins=e.dataTransfer.getData("text/plain");
+  if(ins==null)ins="\n";
+  const room=box.charLimit-(lenOf(ed)-selLen);                   // O(1) length lookup on the buffer
+  if(ins.length<=room)return;
+  e.preventDefault();
+  if(room>0)document.execCommand("insertText",false,ins.slice(0,room));
+  toast("Character limit reached");
+});
+list.addEventListener("paste",e=>{
+  const ed=editorOf(e.target);if(!ed)return;
+  e.preventDefault();                                            // paste as plain text only
+  let t=(e.clipboardData||window.clipboardData).getData("text/plain").replace(/\r\n?/g,"\n");
+  if(ed.dataset.choice!==undefined)t=t.replace(/\s*\n\s*/g," ").trim();
+  const box=boxOf(ed),sel=getSelection(),selLen=ed.contains(sel.anchorNode)?sel.toString().length:0;
+  const room=box.charLimit-(lenOf(ed)-selLen);
+  if(t.length>room){t=t.slice(0,Math.max(room,0));toast("Pasted text trimmed to the character limit")}
+  if(t)document.execCommand("insertText",false,t);
+});
+
+/* =====================================================================
+   SCENARIO SETTINGS
+   ===================================================================== */
+document.getElementById("limit").onchange=e=>{
+  const l=limit();e.target.value=l;let cut=false;
+  data.forEach((d,i)=>{                                          // traverse: update every box's own limit, in place (no re-render, so focus is never lost)
+    d.charLimit=l;
+    const card=list.children[i];
+    if(d.buffer.length>l){d.text=d.text.slice(0,l);d.html=undefined;card.querySelector(".rich-editor").innerHTML=esc(d.text);cut=true}
+    d.choices.forEach((c,j)=>{if(c.length>l){d.choices[j]=c.slice(0,l);d.choiceHtml[j]=null;card.querySelector(`[data-choice="${j}"]`).innerHTML=esc(d.choices[j]);cut=true}});
+    document.getElementById("count"+d.id).textContent=countText(d);
+  });
+  stats();toast(cut?"Character limit updated (long text was trimmed)":"Character limit updated");
+};
+document.getElementById("scenario").oninput=e=>document.getElementById("scenarioLabel").textContent="Scenario: "+(e.target.value||"Untitled");
+
+/* =====================================================================
+   FORMATTING: style toggles (boolean struct per box) + font menu (static array)
+   ===================================================================== */
+function syncToolbar(){
+  const box=active&&active.isConnected?boxOf(active):null;
+  if(box){
+    STYLES.forEach(c=>{let on=false;try{on=document.queryCommandState(c)}catch(_){}box.style[c]=on});   // modify flag
+    let f="";try{f=String(document.queryCommandValue("fontName")).replace(/["']/g,"")}catch(_){}
+    const m=FONTS.find(x=>x.toLowerCase()===f.toLowerCase());if(m)box.font=m;
+  }
+  STYLES.forEach(c=>{                                            // lookup flag -> update UI
+    const on=box?box.style[c]:false;
+    document.querySelector(`[data-style="${c}"]`).classList.toggle("active",on);
+    document.getElementById(c).checked=on;
+  });
+  fontSel.value=box?box.font:FONTS[0];
+}
+document.addEventListener("selectionchange",()=>{
+  const s=getSelection();if(!s.rangeCount)return;
+  const ed=editorOf(s.anchorNode);
+  if(ed){active=ed;savedRange=s.getRangeAt(0).cloneRange();syncToolbar()}
+});
+function applyFormat(cmd,val){
+  {const live=getSelection(),led=live.rangeCount?editorOf(live.anchorNode):null;if(led){active=led;savedRange=live.getRangeAt(0).cloneRange()}}   // prefer the live selection if it is inside a textbox
+  if(!active||!active.isConnected||!savedRange){toast("Click inside a textbox first");return false}
+  active.focus();
+  const s=getSelection();s.removeAllRanges();s.addRange(savedRange);
+  document.execCommand(cmd,false,val||null);                     // with text highlighted: styles it; with just a cursor: styles what you type next
+  commit(active);
+  if(s.rangeCount)savedRange=s.getRangeAt(0).cloneRange();
+  syncToolbar();
+  return true;
+}
+fontSel.onchange=e=>{if(applyFormat("fontName",e.target.value))toast("Font: "+e.target.value)};
+document.querySelectorAll("[data-style]").forEach(b=>{
+  b.addEventListener("mousedown",e=>e.preventDefault());          // keep the text selection
+  b.addEventListener("click",()=>applyFormat(b.dataset.style));
+});
+STYLES.forEach(id=>{
+  const cb=document.getElementById(id);
+  cb.addEventListener("mousedown",e=>e.preventDefault());
+  cb.onchange=e=>{if(!applyFormat(id))e.target.checked=!e.target.checked};
+});
+
+/* =====================================================================
+   CHARACTER IMAGES  (optional portrait per textbox, resized + stored as a data URL)
+   ===================================================================== */
+const AVATAR_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>',
+  imgPicker=document.getElementById("imgPicker"),IMG_MAX=256,IMG_FILE_LIMIT=8*1024*1024;
+let pickFor=null;
+const d0=i=>data[i].id;
+function toAvatar(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{
+      URL.revokeObjectURL(url);
+      const sc=Math.min(1,IMG_MAX/Math.max(im.naturalWidth,im.naturalHeight)),
+        w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc)),
+        c=document.createElement("canvas");
+      c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);
+      resolve(c.toDataURL(/png|webp|gif/.test(file.type)?"image/png":"image/jpeg",0.9));
+    };
+    im.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("unreadable"))};
+    im.src=url;
+  });
+}
+async function setImageFor(id,file){
+  const box=byId(id);if(!box||!file)return;
+  if(!/^image\/(png|jpe?g|webp|gif)$/.test(file.type)){toast("Please choose a PNG, JPG, WebP or GIF image");return}
+  if(file.size>IMG_FILE_LIMIT){toast("That image is over 8 MB. Please pick a smaller one");return}
+  try{
+    const url=await toAvatar(file);
+    box.image=url;
+    const key=box.character.trim().toLowerCase();let shared=0;
+    if(key)data.forEach(o=>{if(o!==box&&!o.image&&o.character.trim().toLowerCase()===key){o.image=url;shared++}});
+    render();
+    toast(shared?`Image set (also applied to ${shared} other "${box.character.trim()}" textbox${shared>1?"es":""})`:"Character image added");
+  }catch(_){toast("Sorry, that image could not be read")}
+}
+imgPicker.onchange=()=>{const f=imgPicker.files[0];imgPicker.value="";if(pickFor!=null)setImageFor(pickFor,f)};
+list.addEventListener("dragover",e=>{const a=e.target.closest(".avatar");if(a&&e.dataTransfer&&[...e.dataTransfer.types].includes("Files")){e.preventDefault();a.classList.add("drag")}});
+list.addEventListener("dragleave",e=>{const a=e.target.closest(".avatar");if(a)a.classList.remove("drag")});
+list.addEventListener("drop",e=>{
+  const a=e.target.closest(".avatar");if(!a)return;
+  e.preventDefault();a.classList.remove("drag");
+  setImageFor(Number(a.dataset.id),e.dataTransfer.files[0]);
+});
+
+/* =====================================================================
+   EXPORT (traverse the collection in order)
+   ===================================================================== */
+document.getElementById("export").onclick=()=>{
+  const name=document.getElementById("scenario").value.trim()||"Untitled";
+  const images=[];                                               // each distinct image is stored once
+  const imgIndex=d=>{if(!d.image)return -1;let k=images.indexOf(d.image);if(k<0){images.push(d.image);k=images.length-1}return k};
+  const rows=data.map((d,i)=>{
+    const keep=d.choices.map((c,j)=>j).filter(j=>d.choices[j].trim());
+    return{order:i+1,character:d.character,characterImage:imgIndex(d),charLimit:d.charLimit,text:d.text,formattedText:d.html||esc(d.text),
+      choices:keep.map(j=>d.choices[j]),
+      formattedChoices:keep.map(j=>(d.choiceHtml&&d.choiceHtml[j])||esc(d.choices[j]))};
+  });
+  const blob=new Blob([JSON.stringify({scenario:name,characterLimit:limit(),images,dialogue:rows},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"unity-storyboard")+"-dialogue.json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("JSON export downloaded");
+};
+
+/* ---------- "How it works" guide ---------- */
+const guide=document.getElementById("guide"),guideBody=document.getElementById("guideBody"),tocBtns=[...guide.querySelectorAll("[data-goto]")];
+let guideReturn=null;
+function setToc(id){tocBtns.forEach(b=>b.classList.toggle("on",b.dataset.goto===id))}
+function openGuide(id){
+  guideReturn=document.activeElement;
+  guide.classList.add("open");guide.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  guideBody.style.scrollBehavior="auto";guideBody.scrollTop=0;guideBody.style.scrollBehavior="";
+  setToc(id||"g-overview");
+  if(id)document.getElementById(id).scrollIntoView();
+  guide.querySelector(".modal-close").focus();
+}
+function closeGuide(){
+  guide.classList.remove("open");guide.setAttribute("aria-hidden","true");document.body.style.overflow="";
+  if(guideReturn&&guideReturn.focus)guideReturn.focus();
+}
+document.querySelectorAll("[data-open-guide]").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openGuide()}));
+guide.querySelector(".modal-close").onclick=closeGuide;
+guide.addEventListener("mousedown",e=>{if(e.target===guide)closeGuide()});
+tocBtns.forEach(b=>b.onclick=()=>{document.getElementById(b.dataset.goto).scrollIntoView({behavior:"smooth",block:"start"});setToc(b.dataset.goto)});
+guideBody.addEventListener("scroll",()=>{
+  const top=guideBody.getBoundingClientRect().top;let cur=null;
+  guideBody.querySelectorAll("section").forEach(s=>{if(s.getBoundingClientRect().top-top<=80)cur=s.id});
+  setToc(cur||"g-overview");
+});
+document.addEventListener("keydown",e=>{
+  if(!guide.classList.contains("open"))return;
+  if(e.key==="Escape"){e.preventDefault();closeGuide()}
+  if(e.key==="Tab"){                                              // keep focus inside the guide
+    const f=[...guide.querySelectorAll("button")].filter(x=>x.offsetParent!==null);
+    if(!f.length)return;const first=f[0],last=f[f.length-1];
+    if(!guide.contains(document.activeElement)){e.preventDefault();first.focus()}
+    else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+if(location.hash==="#how-it-works")openGuide();
+render();
+</script></body></html>
