@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Unity Storyboard — Dialogue Editor</title>
 <style>
-:root{--bg:#101522;--panel:#192235;--panel2:#202c43;--line:#34435f;--text:#f3f6ff;--muted:#aab6cc;--blue:#637cf6;--blue2:#465de0}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#101522;--panel:#192235;--panel2:#202c43;--line:#34435f;--text:#f3f6ff;--muted:#aab6cc;--blue:#637cf6;--blue2:#465de0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #29364d;background:#141c2c;position:sticky;top:0;z-index:5}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #29364d;background:#141c2c;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800}.logo{width:36px;height:36px;font-size:13px;letter-spacing:-.4px;white-space:nowrap;border-radius:11px;background:linear-gradient(135deg,#788cff,#4b5bd8);display:grid;place-items:center}
 .nav{display:flex;gap:24px}.nav a{color:var(--muted);text-decoration:none;font-size:14px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white}.secondary{background:#25324b;color:#e9efff;border:1px solid #465575}
@@ -75,7 +75,7 @@ html{scroll-behavior:smooth}#editor,#features,#workflow{scroll-margin-top:90px}
 <div class="panel feature"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg><b>Branching Choices</b><p>Add player choices under any line to branch the conversation.</p></div>
 <div class="panel feature"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3 9h15.5A2.5 2.5 0 0 1 21 11.5"/></svg><b>Scenario Management</b><p>Add, remove, and reorder dialogue entries.</p></div>
 <div class="panel feature"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg><b>Unity Integration</b><p>Export the current scenario for your Unity workflow.</p></div></div></section>
-<section id="workflow" class="panel" style="margin-top:28px;padding:19px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">How it works</h2><button type="button" class="btn secondary" data-open-guide>Read the full guide →</button></div><div class="features" style="margin-top:14px"><div><b>01 · Create</b><p class="hint">Start a scenario.</p></div><div><b>02 · Write</b><p class="hint">Add characters and dialogue.</p></div><div><b>03 · Organize</b><p class="hint">Style and order textboxes.</p></div><div><b>04 · Export</b><p class="hint">Download your JSON file.</p></div></div></section>
+<section id="workflow" class="panel" style="margin-top:28px;padding:19px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">How it works</h2><button type="button" class="btn secondary" data-open-guide>Read the full guide →</button></div><div class="features" style="margin-top:14px"><div><b>01 · Create</b><p class="hint">Start a scenario.</p></div><div><b>02 · Write</b><p class="hint">Add characters and dialogue.</p></div><div><b>03 · Organize</b><p class="hint">Style and order textboxes.</p></div><div><b>04 · Export</b><p class="hint">Download your JSON files.</p></div></div></section>
 </main>
 
 
@@ -103,7 +103,7 @@ html{scroll-behavior:smooth}#editor,#features,#workflow{scroll-margin-top:90px}
 <div class="modal-body doc" id="guideBody">
 
 <section id="g-overview"><h3>Overview</h3>
-<p>Unity Storyboard is a browser-based editor for writing character dialogue and branching player choices. You write and organise a scene here, then export it as a JSON file that your Unity project can read. Everything runs in your browser: there is no account, no server and nothing to install.</p>
+<p>Unity Storyboard is a browser-based editor for writing character dialogue and branching player choices. You write and organise a scene here, then export it as JSON files that your Unity project can read. Everything runs in your browser: there is no account, no server and nothing to install.</p>
 <p>The page has two main parts. The <b>Dialogue Editor</b> on the left is where you write. The <b>sidebar</b> on the right holds scenario settings, text-style switches, live statistics and the Unity export info.</p>
 <div class="callout warn"><b>Important: nothing is saved automatically.</b> Your work lives only in the open page. Refreshing or closing the tab clears it, so click <b>Export JSON</b> before you leave.</div>
 </section>
@@ -115,7 +115,7 @@ html{scroll-behavior:smooth}#editor,#features,#workflow{scroll-margin-top:90px}
 <li><b>Fill in the character name and the dialogue</b>, then optionally add player choices underneath.</li>
 <li><b>Style the text</b> by highlighting words and using B, I, U or the font dropdown.</li>
 <li><b>Reorder</b> with the ↑ and ↓ buttons until the scene flows the way you want.</li>
-<li><b>Export JSON</b> and drop the file into your Unity project.</li>
+<li><b>Export JSON</b> and drop the files into your Unity project.</li>
 </ol>
 </section>
 
@@ -142,8 +142,8 @@ html{scroll-behavior:smooth}#editor,#features,#workflow{scroll-margin-top:90px}
 <li><b>Remove:</b> click the small × in the corner of the portrait.</li>
 <li><b>Same character, many boxes:</b> when you add an image, any other textbox with the <i>same character name</i> that has no image yet gets it too, so you only upload each character once. Boxes that already have an image are never overwritten, and you can still change or remove any single box afterwards.</li>
 </ul>
-<p>To keep the page and the exported file light, images are <b>shrunk to fit within 256 × 256 pixels</b> when you add them (the shape is kept, and the slot shows a centred square crop). Animated GIFs become a still picture, and PNG, WebP and GIF files keep their transparency.</p>
-<p>Images are held in the page only and are lost on refresh, like the rest of your work. They are included when you export (see the export section).</p>
+<p>To keep the page light, images are <b>shrunk to fit within 256 × 256 pixels</b> when you add them (the shape is kept, and the slot shows a centred square crop). Animated GIFs become a still picture, and PNG, WebP and GIF files keep their transparency.</p>
+<p>Images are held in the page only and are lost on refresh, like the rest of your work. They are for your own storyboard view and are <b>not part of the exported JSON files</b>.</p>
 </section>
 
 <section id="g-choices"><h3>Player choices</h3>
@@ -168,79 +168,79 @@ html{scroll-behavior:smooth}#editor,#features,#workflow{scroll-margin-top:90px}
 </ul>
 <p>With text <b>highlighted</b>, a style is applied to (or removed from) that text. With just a <b>cursor</b> and nothing highlighted, the style is switched on or off for the text you type next, like in a word processor. The switches and the font menu always show the state of the text at your cursor, and each textbox remembers its own style state.</p>
 <p>Pasting is always <b>plain text</b>. Formatting from websites or documents is stripped so it cannot break your scene.</p>
-<p>Formatting is exported as simple HTML-style tags (see the export section) in the <code>formattedText</code> fields, while the <code>text</code> fields stay completely plain.</p>
+<p>Only the <b>font</b> is carried into the exported files, as one font per textbox (see the export section). Bold, italic and underline are for your own view in the editor and are not included in the JSON.</p>
 </section>
 
 <section id="g-limit"><h3>Character limit</h3>
 <p>The <i>Character limit per textbox</i> setting (default <b>250</b>, allowed range <b>20 to 2000</b>) caps how long each box can be. This is useful when your Unity dialogue window only fits a certain amount of text.</p>
 <ul>
 <li>When you reach the limit, typing and pasting stop and a message appears. Long pastes are trimmed to fit.</li>
-<li>The limit applies to dialogue text and player choices. Every textbox stores its own copy of the limit, so each one is checked independently and the value is exported with it.</li>
+<li>The limit applies to dialogue text and player choices. Every textbox stores its own copy of the limit, so each one is checked independently.</li>
 <li>If you <b>lower the limit</b> below the length of existing text, that text is cut to the new limit and <b>its formatting is cleared</b>. Raise it again and the cut text does not come back.</li>
 <li>Line breaks count as one character each.</li>
 </ul>
 </section>
 
 <section id="g-scenario"><h3>Scenario settings</h3>
-<p>A <b>scenario</b> is one scene or conversation, meaning everything currently in the editor. Its name is shown above the editor, saved inside the exported file, and used to name the downloaded file (for example, <i>Opening Scene</i> becomes <code>opening-scene-dialogue.json</code>).</p>
+<p>A <b>scenario</b> is one scene or conversation, meaning everything currently in the editor. Its name is shown above the editor and saved in every exported file as <code>scenarioName</code>. A lowercase, underscore version of it (<i>Opening Scene</i> becomes <code>opening_scene</code>) starts every file name. Characters Unity file names cannot hold (<code>\ / : * ? " &lt; &gt; |</code>) are removed from the saved name.</p>
 <p>The editor holds one scenario at a time. To work on a second scene, export the first, then edit or delete the cards and rename the scenario.</p>
 <p>The <b>Scenario overview</b> box shows the live number of textboxes and words.</p>
 </section>
 
 <section id="g-export"><h3>Exporting JSON</h3>
-<p>Click <b>Export JSON ↓</b> in the editor toolbar. Your browser downloads a file immediately, with no upload to any server. The file looks like this:</p>
+<p>Click <b>Export JSON ↓</b> in the editor toolbar. Your browser downloads straight away, with no upload to any server. <b>Each textbox becomes its own JSON file.</b> With one textbox you get a single <code>.json</code> file. With more you get one <code>.zip</code> that contains a file per textbox. Files are numbered by their position in the scene, for example <code>opening_scene_01_alex.json</code> and <code>opening_scene_02_jordan.json</code>. Textboxes with no dialogue are skipped, because every file must contain at least one line.</p>
+<p>Every file has this format (schema version 1.0):</p>
 <pre><code>{
-  "scenario": "Opening Scene",
-  "characterLimit": 250,
-  "images": ["data:image/png;base64,iVBORw0KGgo…"],
-  "dialogue": [
+  "schemaVersion": "1.0",
+  "scenarioId": "opening_scene_01_alex",
+  "scenarioName": "Opening Scene",
+  "speakerName": "Alex",
+  "fontFamily": "Arial",
+  "dialogueLines": [
+    "Welcome! Are you ready to begin?"
+  ],
+  "choices": [
     {
-      "order": 1,
-      "character": "Alex",
-      "characterImage": 0,
-      "charLimit": 250,
-      "text": "Welcome! Are you ready to begin?",
-      "formattedText": "Welcome! Are you &lt;b&gt;ready&lt;/b&gt; to begin?",
-      "choices": ["Yes, let's go.", "I have a question."],
-      "formattedChoices": ["Yes, let's go.", "I have a question."]
+      "choiceId": "choice_01",
+      "choiceText": "Yes, let's go.",
+      "targetScenarioId": ""
+    },
+    {
+      "choiceId": "choice_02",
+      "choiceText": "I have a question.",
+      "targetScenarioId": ""
     }
   ]
 }</code></pre>
 <table>
 <tr><th>Field</th><th>Meaning</th></tr>
-<tr><td><code>scenario</code></td><td>The scenario name.</td></tr>
-<tr><td><code>characterLimit</code></td><td>The limit that was active when you exported.</td></tr>
-<tr><td><code>images</code></td><td>A list of the distinct character images, each stored once as a <code>data:</code> URL (base64). Empty if no images were added.</td></tr>
-<tr><td><code>order</code></td><td>Position in the scene, starting at 1.</td></tr>
-<tr><td><code>character</code></td><td>The speaker's name.</td></tr>
-<tr><td><code>characterImage</code></td><td>The position of this speaker's picture in the <code>images</code> list (starting at 0), or <code>-1</code> if the textbox has no image.</td></tr>
-<tr><td><code>charLimit</code></td><td>The character limit stored on that textbox.</td></tr>
-<tr><td><code>text</code> / <code>choices</code></td><td>Plain text with no formatting.</td></tr>
-<tr><td><code>formattedText</code> / <code>formattedChoices</code></td><td>The same text with formatting tags: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;u&gt;</code> and <code>&lt;font face="…"&gt;</code>. The characters &amp; &lt; &gt; in your writing are escaped.</td></tr>
+<tr><td><code>schemaVersion</code></td><td>The format version. Currently <code>"1.0"</code>.</td></tr>
+<tr><td><code>scenarioId</code></td><td>Unique per file. It is the file name without <code>.json</code> (for example <code>opening_scene_01_alex</code>), so choices can point at it.</td></tr>
+<tr><td><code>scenarioName</code></td><td>The scenario name as you typed it.</td></tr>
+<tr><td><code>speakerName</code></td><td>The character name on that textbox.</td></tr>
+<tr><td><code>fontFamily</code></td><td>One font for the whole textbox. If you mixed fonts, the one covering the most text is used. If you chose none, it is Arial.</td></tr>
+<tr><td><code>dialogueLines</code></td><td>The textbox's text with no formatting, one entry per line. Blank lines are removed.</td></tr>
+<tr><td><code>choices</code></td><td>Up to 10 player choices per textbox. Each has a <code>choiceId</code> (<code>choice_01</code>, <code>choice_02</code>…), the <code>choiceText</code> as plain text, and a <code>targetScenarioId</code>. The target is <code>""</code> for now, which means the dialogue ends there. An empty list if there are none.</td></tr>
 </table>
+<div class="callout warn"><b>Not included in the files:</b> bold, italic and underline formatting, character images, each textbox's character limit, and a position number. The order of the scene is only kept in the numbers in the file names.</div>
 </section>
 
 <section id="g-unity"><h3>Using it in Unity</h3>
-<p>The JSON is standard, so any Unity JSON loader can read it. Place the file in your project (for example in <code>Assets/Resources</code> or as a <code>TextAsset</code>) and parse it. Below is a generic example using Unity's built-in <code>JsonUtility</code>. It is not the plugin's own API, so follow the plugin's documentation for its exact setup.</p>
-<pre><code>[System.Serializable] public class Line {
-  public int order, characterImage; public string character;
-  public string text, formattedText;
-  public string[] choices, formattedChoices;
+<p>The files are standard JSON, so any Unity JSON loader can read them. Put them in your project (for example in <code>Assets/Resources</code>, or as <code>TextAsset</code>s) and parse each one. Below is a generic example using Unity's built-in <code>JsonUtility</code>. It is not the plugin's own API, so follow the plugin's documentation for its exact setup.</p>
+<pre><code>[System.Serializable] public class DialogueFile {
+  public string schemaVersion, scenarioId, scenarioName;
+  public string speakerName, fontFamily;
+  public string[] dialogueLines;
+  public ChoiceDto[] choices;
 }
-[System.Serializable] public class Scenario {
-  public string scenario; public int characterLimit;
-  public string[] images; public Line[] dialogue;
+[System.Serializable] public class ChoiceDto {
+  public string choiceId, choiceText, targetScenarioId;
 }
 
-// var s = JsonUtility.FromJson&lt;Scenario&gt;(myTextAsset.text);
-
-// Character image for a line (skip when characterImage is -1):
-// string uri = s.images[line.characterImage];
-// byte[] png = System.Convert.FromBase64String(uri.Substring(uri.IndexOf(',') + 1));
-// var tex = new Texture2D(2, 2); tex.LoadImage(png);</code></pre>
+// var f = JsonUtility.FromJson&lt;DialogueFile&gt;(myTextAsset.text);</code></pre>
 <ul>
-<li>Use <code>text</code> if you want plain, unstyled output.</li>
-<li>Use <code>formattedText</code> if your UI supports rich text. <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code> and <code>&lt;u&gt;</code> are widely understood by Unity text components, but check how yours handles <code>&lt;font face&gt;</code>, which you may need to convert or strip.</li>
+<li>Every file has its own <code>scenarioId</code>, equal to its file name, and all files from one scenario share the same <code>scenarioName</code>. The number in each file name shows the order the textboxes were written in.</li>
+<li>With a zip export, unzip it first so you have the individual <code>.json</code> files to import.</li>
 <li>The <b>View GitHub Repository</b> button in the sidebar currently points to a placeholder address. Replace it with your own repository URL in the HTML.</li>
 </ul>
 </section>
@@ -276,6 +276,7 @@ html{scroll-behavior:smooth}#editor,#features,#workflow{scroll-margin-top:90px}
 <p><b>I can't press Enter in a choice.</b> That is intentional. Choices are one line each.</p>
 <p><b>My image won't upload.</b> Use a PNG, JPG, WebP or GIF under 8 MB. Other formats (such as SVG or HEIC) are not supported.</p>
 <p><b>The export didn't download.</b> Check that your browser isn't blocking downloads from this page.</p>
+<p><b>I got a .zip instead of a .json file.</b> That happens when the scenario has more than one textbox. Unzip it to get one JSON file per textbox.</p>
 <p><b>Pasted text lost its style.</b> Pasting is plain text by design. Re-apply formatting after pasting.</p>
 </section>
 
@@ -534,17 +535,21 @@ let pickFor=null;
 const d0=i=>data[i].id;
 function toAvatar(file){
   return new Promise((resolve,reject)=>{
-    const url=URL.createObjectURL(file),im=new Image();
-    im.onload=()=>{
-      URL.revokeObjectURL(url);
-      const sc=Math.min(1,IMG_MAX/Math.max(im.naturalWidth,im.naturalHeight)),
-        w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc)),
-        c=document.createElement("canvas");
-      c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);
-      resolve(c.toDataURL(/png|webp|gif/.test(file.type)?"image/png":"image/jpeg",0.9));
+    const fr=new FileReader();
+    fr.onerror=()=>reject(new Error("unreadable"));
+    fr.onload=()=>{
+      const im=new Image();
+      im.onload=()=>{
+        const sc=Math.min(1,IMG_MAX/Math.max(im.naturalWidth,im.naturalHeight)),
+          w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc)),
+          c=document.createElement("canvas");
+        c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);
+        resolve(c.toDataURL(/png|webp|gif/.test(file.type)?"image/png":"image/jpeg",0.9));
+      };
+      im.onerror=()=>reject(new Error("unreadable"));
+      im.src=fr.result;
     };
-    im.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("unreadable"))};
-    im.src=url;
+    fr.readAsDataURL(file);
   });
 }
 async function setImageFor(id,file){
@@ -572,23 +577,123 @@ list.addEventListener("drop",e=>{
 /* =====================================================================
    EXPORT (traverse the collection in order)
    ===================================================================== */
-document.getElementById("export").onclick=()=>{
-  const name=document.getElementById("scenario").value.trim()||"Untitled";
-  const images=[];                                               // each distinct image is stored once
-  const imgIndex=d=>{if(!d.image)return -1;let k=images.indexOf(d.image);if(k<0){images.push(d.image);k=images.length-1}return k};
-  const rows=data.map((d,i)=>{
-    const keep=d.choices.map((c,j)=>j).filter(j=>d.choices[j].trim());
-    return{order:i+1,character:d.character,characterImage:imgIndex(d),charLimit:d.charLimit,text:d.text,formattedText:d.html||esc(d.text),
-      choices:keep.map(j=>d.choices[j]),
-      formattedChoices:keep.map(j=>(d.choiceHtml&&d.choiceHtml[j])||esc(d.choices[j]))};
+const slug=(str,fallback)=>String(str).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"")||fallback;
+/* The schema holds ONE font per file, so use the font that covers the most text in the box (default: first font in the menu). */
+function dominantFont(d){
+  const tmp=document.createElement("div");tmp.innerHTML=d.html||"";
+  const tally={};
+  tmp.querySelectorAll('font[face],[style*="font-family"]').forEach(el=>{
+    let face=(el.getAttribute("face")||el.style.fontFamily||"").split(",")[0].replace(/["']/g,"").trim();
+    if(!face)return;
+    face=FONTS.find(f=>f.toLowerCase()===face.toLowerCase())||face;
+    tally[face]=(tally[face]||0)+el.textContent.length;
   });
-  const blob=new Blob([JSON.stringify({scenario:name,characterLimit:limit(),images,dialogue:rows},null,2)],{type:"application/json"});
+  const best=Object.keys(tally).sort((x,y)=>tally[y]-tally[x])[0];
+  return best||FONTS[0];
+}
+/* Data contract v1.0 (DialogueScenario schema / ScenarioDto in Unity): one file per textbox.
+   scenarioId is unique per file and equals the file name without ".json", so a choice's
+   targetScenarioId can point at another file and the Unity importer can resolve it. */
+const MAX_CHOICES=10;
+const trimId=(str,fallback,max)=>slug(str,fallback).slice(0,max).replace(/^_+|_+$/g,"")||fallback;
+/* scenarioName may not contain \ / : * ? " < > |  and is limited to 100 characters */
+const cleanName=s=>String(s).replace(/[\\\/:*?"<>|]/g," ").replace(/\s+/g," ").trim().slice(0,100).trim();
+function buildFile(d,scenarioId,scenarioName){
+  const choices=d.choices.map(c=>c.replace(/\s+/g," ").trim()).filter(Boolean).slice(0,MAX_CHOICES)
+    .map((t,j)=>({choiceId:"choice_"+String(j+1).padStart(2,"0"),choiceText:t,targetScenarioId:""}));   // "" = dialogue ends
+  return{
+    schemaVersion:"1.0",
+    scenarioId,
+    scenarioName,
+    speakerName:d.character.trim().slice(0,100),
+    fontFamily:dominantFont(d)||FONTS[0],
+    dialogueLines:d.text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean),
+    choices
+  };
+}
+/* Safety net: mirrors the JSON schema so a bad file is caught here instead of in Unity. */
+function validateFile(o){
+  const e=[],isStr=v=>typeof v==="string",ID=/^[A-Za-z0-9_-]+$/;
+  const want=["schemaVersion","scenarioId","scenarioName","speakerName","fontFamily","dialogueLines","choices"];
+  if(Object.keys(o).sort().join()!==want.slice().sort().join())e.push("fields do not match the contract");
+  if(!isStr(o.schemaVersion)||!/^1\.[0-9]+$/.test(o.schemaVersion))e.push("schemaVersion");
+  if(!isStr(o.scenarioId)||!ID.test(o.scenarioId)||o.scenarioId.length>64)e.push("scenarioId");
+  if(!isStr(o.scenarioName)||!o.scenarioName.length||o.scenarioName.length>100||/[\\\/:*?"<>|]/.test(o.scenarioName))e.push("scenarioName");
+  if(!isStr(o.speakerName)||o.speakerName.length>100)e.push("speakerName");
+  if(!isStr(o.fontFamily)||!o.fontFamily.length)e.push("fontFamily");
+  if(!Array.isArray(o.dialogueLines)||!o.dialogueLines.length||!o.dialogueLines.every(isStr))e.push("dialogueLines");
+  if(!Array.isArray(o.choices)||o.choices.length>10)e.push("choices");
+  else o.choices.forEach((c,j)=>{
+    if(Object.keys(c).sort().join()!=="choiceId,choiceText,targetScenarioId")e.push(`choices[${j}] fields`);
+    if(!isStr(c.choiceId)||!ID.test(c.choiceId))e.push(`choices[${j}].choiceId`);
+    if(!isStr(c.choiceText)||!c.choiceText.length)e.push(`choices[${j}].choiceText`);
+    if(!isStr(c.targetScenarioId)||!/^([A-Za-z0-9_-]+)?$/.test(c.targetScenarioId))e.push(`choices[${j}].targetScenarioId`);
+  });
+  return e;
+}
+document.getElementById("export").onclick=()=>{
+  const scenarioName=cleanName(document.getElementById("scenario").value)||"Untitled",
+    base=trimId(scenarioName,"untitled",30),files=[];let skipped=0,trimmed=0;
+  data.forEach((d,i)=>{                                          // traverse the collection in order
+    const stem=`${base}_${String(i+1).padStart(2,"0")}_${trimId(d.character,"speaker",20)}`;   // file name = scenarioId
+    const obj=buildFile(d,stem,scenarioName);
+    if(d.choices.map(c=>c.trim()).filter(Boolean).length>MAX_CHOICES)trimmed++;
+    if(!obj.dialogueLines.length){skipped++;return}              // contract needs at least one dialogue line
+    const errs=validateFile(obj);
+    if(errs.length){console.error("Export blocked for",stem,errs);files.bad=(files.bad||[]).concat(stem+": "+errs.join(", "));return}
+    files.push({name:stem+".json",text:JSON.stringify(obj,null,2)+"\n"});
+  });
+  if(files.bad){toast("Export stopped: a file did not match the data contract (see console)");return}
+  if(!files.length){toast("Nothing to export yet. Every textbox needs at least one line of dialogue");return}
+  const extra=(skipped?` (${skipped} textbox${skipped>1?"es":""} without dialogue skipped)`:"")+(trimmed?` (choices capped at ${MAX_CHOICES})`:"");
+  if(files.length===1)saveFile(files[0].name,new Blob([files[0].text],{type:"application/json"}),"Exported 1 JSON file"+extra);
+  else saveFile(base+".zip",makeZip(files),`Exported ${files.length} JSON files in a zip`+extra);
+};
+
+/* Minimal ZIP writer ("store" method, no compression) so several files download as one. */
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=bytes=>{let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],central=[],now=new Date();
+  const time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),
+    date=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+  let offset=0;
+  files.forEach(f=>{
+    const name=enc.encode(f.name),bytes=enc.encode(f.text),crc=crc32(bytes);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint16(10,time,true);lh.setUint16(12,date,true);lh.setUint32(14,crc,true);
+    lh.setUint32(18,bytes.length,true);lh.setUint32(22,bytes.length,true);lh.setUint16(26,name.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),name,bytes);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);
+    ch.setUint16(12,time,true);ch.setUint16(14,date,true);ch.setUint32(16,crc,true);
+    ch.setUint32(20,bytes.length,true);ch.setUint32(24,bytes.length,true);ch.setUint16(28,name.length,true);
+    ch.setUint32(42,offset,true);
+    central.push(new Uint8Array(ch.buffer),name);
+    offset+=30+name.length+bytes.length;
+  });
+  const cdSize=central.reduce((n,x)=>n+x.length,0),end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cdSize,true);end.setUint32(16,offset,true);
+  return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+
+/* Hosted pages hand downloads to the platform; opened from your computer it is a normal browser download. */
+let dlCap=null;
+try{if(window.claude&&claude.use)claude.use("downloads").then(c=>{dlCap=c}).catch(()=>{})}catch(_){}
+function saveFile(filename,blob,okMessage){
+  if(dlCap){
+    dlCap.save({filename,data:blob}).then(()=>toast(okMessage))
+      .catch(err=>toast(err&&err.code==="declined"?"Export cancelled":err&&err.code==="host_unavailable"?"This app can't save files. Open the page in a browser to export":"Sorry, the export could not be saved"));
+    return;
+  }
   const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"unity-storyboard")+"-dialogue.json";
+  a.href=url;a.download=filename;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
-  toast("JSON export downloaded");
-};
+  toast(okMessage);
+}
 
 /* ---------- "How it works" guide ---------- */
 const guide=document.getElementById("guide"),guideBody=document.getElementById("guideBody"),tocBtns=[...guide.querySelectorAll("[data-goto]")];
